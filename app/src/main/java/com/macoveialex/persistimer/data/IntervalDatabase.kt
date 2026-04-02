@@ -22,5 +22,12 @@ abstract class IntervalDatabase : RoomDatabase() {
           "interval_db"
         ).build().also { INSTANCE = it }
       }
+
+    fun closeInstance() {
+      synchronized(this) {
+        INSTANCE?.close()
+        INSTANCE = null
+      }
+    }
   }
 }

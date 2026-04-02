@@ -18,15 +18,6 @@ class StopwatchViewModel : ViewModel() {
   val stopwatches = mutableStateListOf<Stopwatch>()
   private var tickJob: Job? = null
 
-  fun printIntervals() {
-    viewModelScope.launch {
-      val intervals = intervalDao.getAll()
-      intervals.forEach { interval ->
-        println("Interval: ${interval.stopwatchId}, Start: ${interval.start}, Stop: ${interval.stop}")
-      }
-    }
-  }
-
   fun start(context: Context) {
     intervalDao = IntervalDatabase.getInstance(context).intervalDao()
     loadStopwatches(context)
@@ -121,11 +112,11 @@ class StopwatchViewModel : ViewModel() {
     viewModelScope.launch {
       try {
         val json = StopwatchDataStore.load(context)
+        if (stopwatches.isNotEmpty()) {
+          stopwatches.clear()
+        }
         if (json != null) {
           val list = Json.decodeFromString<List<Stopwatch>>(json)
-          if (stopwatches.isNotEmpty()) {
-            stopwatches.clear()
-          }
           stopwatches.addAll(list)
         }
       } catch (e: Exception) {
