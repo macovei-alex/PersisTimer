@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background color -->
+    <item android:drawable="@color/splash_screen_background" />
+
+    <!-- Optional centered icon -->
+    <!--
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/your_splash_icon" />
+    </item>
+    -->
+</layer-list>
